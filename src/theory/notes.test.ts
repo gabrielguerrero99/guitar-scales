@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { normalize, transpose, interval } from "./notes";
+import { normalize, transpose, interval, noteName } from "./notes";
 
 // "normalize" function tests
 describe("normalize", () => {
@@ -67,5 +67,28 @@ describe("interval", () => {
     it("gives different results when the arguments are swapped", () => {
         expect(interval(0, 9)).toBe(9);
         expect(interval(9, 0)).toBe(3);
+    });
+});
+
+// "noteName" function tests
+describe("noteName", () => {
+    it("spells natural notes the same in both spellings", () => {
+        expect(noteName(0, "sharp")).toBe("C");
+        expect(noteName(0, "flat")).toBe("C");
+    });
+
+    it("uses sharps when spelling is sharp", () => {
+        expect(noteName(1, "sharp")).toBe("C#");
+        expect(noteName(10, "sharp")).toBe("A#");
+    });
+
+    it("uses flats when spelling is flat", () => {
+        expect(noteName(1, "flat")).toBe("Db");
+        expect(noteName(10, "flat")).toBe("Bb");
+    });
+
+    it("names the last pitch class correctly", () => {
+        expect(noteName(11, "sharp")).toBe("B");
+        expect(noteName(11, "flat")).toBe("B");
     });
 });
