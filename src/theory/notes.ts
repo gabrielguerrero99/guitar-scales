@@ -32,3 +32,19 @@ export function noteName(pc: PitchClass, spelling: Spelling): string {
         return FLAT_NAMES[pc];
     }
 }
+
+// Converts a note name like "Bb" or "A#" to its pitch class, 
+// or undefined if it isn't a valid name
+export function parseNote(name: string): PitchClass | undefined {
+    const sharpIndex = SHARP_NAMES.findIndex((n) => n === name);
+    if (sharpIndex !== -1) {
+        return sharpIndex;
+    }
+
+    const flatIndex = FLAT_NAMES.findIndex((n) => n === name);
+    if (flatIndex !== -1) {
+        return flatIndex;
+    }
+
+    return undefined;
+}

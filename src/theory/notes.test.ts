@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { normalize, transpose, interval, noteName } from "./notes";
+import { normalize, transpose, interval, noteName, parseNote } from "./notes";
 
 // "normalize" function tests
 describe("normalize", () => {
@@ -90,5 +90,41 @@ describe("noteName", () => {
     it("names the last pitch class correctly", () => {
         expect(noteName(11, "sharp")).toBe("B");
         expect(noteName(11, "flat")).toBe("B");
+    });
+});
+
+// "parseNote" function tests
+describe("parseNote", () => {
+    it("parses natural notes", () => {
+        expect(parseNote("C")).toBe(0);
+        expect(parseNote("B")).toBe(11);
+    });
+
+    it("parses sharp names", () => {
+        expect(parseNote("C#")).toBe(1);
+        expect(parseNote("A#")).toBe(10);
+    });
+
+    it("parses flat names", () => {
+        expect(parseNote("Db")).toBe(1);
+        expect(parseNote("Bb")).toBe(10);
+    });
+
+    it("gives the same number for enharmonic names", () => {
+        expect(parseNote("F#")).toBe(6);
+        expect(parseNote("Gb")).toBe(6);
+    });
+
+    it("returns undefined for invalid names", () => {
+        expect(parseNote("H")).toBeUndefined();
+        expect(parseNote("")).toBeUndefined();
+        expect(parseNote("c")).toBeUndefined();
+    });
+
+    it("round trips with noteName", () => {
+        for (let pc = 0; pc < 12; pc++) {
+            expect(parseNote(noteName(pc, "sharp"))).toBe(pc);
+            expect(parseNote(noteName(pc, "flat"))).toBe(pc);
+        }
     });
 });
